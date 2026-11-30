@@ -12,6 +12,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme {
+                //EjercicioBasicoTextField()
+                //EjercicioTrapecio()
+                //EjercicioBasicoTextFieldConteo()
+                ConteoConBoton()
+                //EjercicioDescuentoCompra()
                 // ◀ CAMBIA AQUÍ para probar cada paso:
                 // Paso01_TextFieldScreen()
                 // Paso02_CardScreen()
