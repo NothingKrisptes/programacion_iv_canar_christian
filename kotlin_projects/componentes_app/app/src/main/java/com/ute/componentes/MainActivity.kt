@@ -15,15 +15,17 @@ class MainActivity : ComponentActivity() {
                 //EjercicioBasicoTextField()
                 //EjercicioTrapecio()
                 //EjercicioBasicoTextFieldConteo()
-                ConteoConBoton()
+                //ConteoConBoton()
                 //EjercicioDescuentoCompra()
                 // ◀ CAMBIA AQUÍ para probar cada paso:
                 // Paso01_TextFieldScreen()
                 // Paso02_CardScreen()
+                // EjercicioBasicoLazyColumn()
                 // Paso03_LazyColumnScreen()
+                // EjercicioBasicoScaffold()
                 // Paso04_ScaffoldScreen()
                 // Paso05_NavBarScreen()
-                // Paso06_DialogosScreen()   // ← paso activo
+                Paso06_DialogosScreen()   // ← paso activo
             }
         }
     }
