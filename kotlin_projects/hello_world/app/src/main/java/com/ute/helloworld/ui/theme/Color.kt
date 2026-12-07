@@ -1,4 +1,4 @@
-package com.ute.helloworld.ui.theme
+.package com.ute.helloworld.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
