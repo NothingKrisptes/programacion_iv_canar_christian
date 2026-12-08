@@ -1,5 +1,4 @@
 package com.ute.catalogo.ui
-
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -144,23 +143,17 @@ fun Paso03_NavigationCanarScreen() {
             // ── Ruta: detalle — recibe 'id' como argumento ─────────────────
             composable(
                 route     = Ruta.Detalle.path,
-                arguments = listOf(
-                    navArgument("id") { type = NavType.IntType }
-                )
-            ) { backStackEntry ->
-                // Extraemos el argumento del back stack
-                val id = backStackEntry.arguments?.getInt("id") ?: return@composable
-                DetalleProductoSimple(
-                    productoId = id,
-                    onVolver   = { navController.popBackStack() }
-                )
+                arguments = listOf(navArgument("id") { type = NavType.IntType })
+            ) {
+                // Navigation pasa el SavedStateHandle automáticamente al DetalleViewModel
+                PantallaDetalle(onVolver = { navController.popBackStack() })
             }
             // ── Ruta: perfil ───────────────────────────────────────────────
             composable(Ruta.Perfil.path) {
                 PantallaPerfilSimple()
             }
             composable(Ruta.Categoria.path) {
-                PantallaCategori()
+                PantallaCategoria()
             }
         }
     }
