@@ -16,7 +16,8 @@ class MainActivity : ComponentActivity() {
                 //Paso01_ViewModelScreen()
                 //TarjetaProductoSimpleCanar()
                 // Paso02_UiStateScreen()
-                Paso03_NavigationScreen()
+                Paso03_NavigationCanarScreen()
+                //Paso04_Preview()
                 // Paso04_DetalleScreen()  ← solo para preview, la nav lo llama
                 // Paso05_RetrofitScreen()
                 // Paso06_CompletoScreen()   // ← paso activo
