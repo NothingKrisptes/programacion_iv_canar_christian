@@ -29,12 +29,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ute.techdash.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaStreamingCanar() {
+    val context = LocalContext.current
+    val videoLocalUri = remember(context) {
+        "android.resource://${context.packageName}/${R.raw.video}"
+    }
     var modo by remember { mutableStateOf<ModoMediaCanar>("video") }
 
     // Playlists de ejemplo: audios sobre cuidado y adopción de mascotas
@@ -94,7 +100,7 @@ fun PantallaStreamingCanar() {
                     Column(modifier = Modifier.fillMaxSize()) {
                         // Reproductor de video sobre adopción y cuidado
                         ReproductorVideoUrlCanar(
-                            url      = MediaEjemplosCanar.VIDEO_MP4,
+                            url      = videoLocalUri,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(16f / 9f)

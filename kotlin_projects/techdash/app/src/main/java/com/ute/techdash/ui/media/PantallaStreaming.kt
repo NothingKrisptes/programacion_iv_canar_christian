@@ -29,12 +29,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ute.techdash.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaStreaming() {
+    val context = LocalContext.current
+    val videoLocalUri = remember(context) {
+        "android.resource://${context.packageName}/${R.raw.video}"
+    }
     var modo by remember { mutableStateOf<ModoMedia>("video") }
 
     // Playlists de ejemplo
@@ -94,7 +100,7 @@ fun PantallaStreaming() {
                     Column(modifier = Modifier.fillMaxSize()) {
                         // Reproductor de video
                         ReproductorVideoUrl(
-                            url      = MediaEjemplos.VIDEO_MP4,
+                            url      = videoLocalUri,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(16f / 9f)
