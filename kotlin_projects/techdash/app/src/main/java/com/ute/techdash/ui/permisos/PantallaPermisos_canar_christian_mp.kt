@@ -17,9 +17,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.ute.techdash.utils.PermisosHelper
+import com.ute.techdash.utils.PermisosHelperCanar
 
-data class ConfigPermiso(
+data class ConfigPermisoCanar(
     val permiso:      String,
     val nombre:       String,
     val descripcion:  String,
@@ -28,33 +28,33 @@ data class ConfigPermiso(
 )
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaPermisos(onTodosConcedidos: () -> Unit = {}) {
+fun PantallaPermisosCanar(onTodosConcedidos: () -> Unit = {}) {
     val context = LocalContext.current
 
     val configuraciones = remember {
         listOf(
-            ConfigPermiso(
+            ConfigPermisoCanar(
                 android.Manifest.permission.CAMERA,
                 "Cámara",
                 "Para fotografiar a las mascotas y escanear el código QR de su ficha.",
                 Icons.Default.CameraAlt,
                 obligatorio = true
             ),
-            ConfigPermiso(
+            ConfigPermisoCanar(
                 android.Manifest.permission.ACCESS_FINE_LOCATION,
                 "Ubicación precisa",
                 "Para encontrar refugios cercanos y llegar a visitar a tu mascota.",
                 Icons.Default.LocationOn,
                 obligatorio = true
             ),
-            ConfigPermiso(
+            ConfigPermisoCanar(
                 android.Manifest.permission.RECORD_AUDIO,
                 "Micrófono",
                 "Para grabar notas de voz y videollamadas con el refugio.",
                 Icons.Default.Mic,
                 obligatorio = false
             ),
-            ConfigPermiso(
+            ConfigPermisoCanar(
                 android.Manifest.permission.READ_MEDIA_IMAGES,
                 "Fotos",
                 "Para adjuntar fotos de mascotas desde la galería.",
@@ -67,7 +67,7 @@ fun PantallaPermisos(onTodosConcedidos: () -> Unit = {}) {
     var estadoPermisos by remember {
         mutableStateOf(
             configuraciones.associate { cfg ->
-                cfg.permiso to PermisosHelper.tienePermiso(context, cfg.permiso)
+                cfg.permiso to PermisosHelperCanar.tienePermiso(context, cfg.permiso)
             }
         )
     }

@@ -10,14 +10,14 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.map
 
 // Datos de cada sensor
-data class DatoAcelerometro(val x: Float, val y: Float, val z: Float) {
+data class DatoAcelerometroCanar(val x: Float, val y: Float, val z: Float) {
     val magnitud get() = Math.sqrt((x*x + y*y + z*z).toDouble()).toFloat()
     val inclinacion get() = Math.toDegrees(Math.atan2(y.toDouble(), x.toDouble())).toFloat()
 }
 
-data class DatoGiroscopio(val x: Float, val y: Float, val z: Float)
+data class DatoGiroscopioCanar(val x: Float, val y: Float, val z: Float)
 
-data class DatoLuz(val lux: Float) {
+data class DatoLuzCanar(val lux: Float) {
     val descripcion get() = when {
         lux < 10    -> "Muy oscuro"
         lux < 100   -> "Interior tenue"
@@ -28,7 +28,7 @@ data class DatoLuz(val lux: Float) {
 }
 
 // Repositorio genérico de sensores
-class SensoresRepository(context: Context) {
+class SensoresRepositoryCanar(context: Context) {
 
     private val sensorManager =
         context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
@@ -56,18 +56,18 @@ class SensoresRepository(context: Context) {
         }
     }
 
-    fun acelerometroFlow(): Flow<DatoAcelerometro> =
+    fun acelerometroFlow(): Flow<DatoAcelerometroCanar> =
         sensorFlow(Sensor.TYPE_ACCELEROMETER).map { v ->
-            DatoAcelerometro(v[0], v[1], v[2])
+            DatoAcelerometroCanar(v[0], v[1], v[2])
         }
 
-    fun giroscopioFlow(): Flow<DatoGiroscopio> =
+    fun giroscopioFlow(): Flow<DatoGiroscopioCanar> =
         sensorFlow(Sensor.TYPE_GYROSCOPE).map { v ->
-            DatoGiroscopio(v[0], v[1], v[2])
+            DatoGiroscopioCanar(v[0], v[1], v[2])
         }
 
-    fun luzAmbienteFlow(): Flow<DatoLuz> =
-        sensorFlow(Sensor.TYPE_LIGHT).map { v -> DatoLuz(v[0]) }
+    fun luzAmbienteFlow(): Flow<DatoLuzCanar> =
+        sensorFlow(Sensor.TYPE_LIGHT).map { v -> DatoLuzCanar(v[0]) }
 
     fun sensorDisponible(tipo: Int): Boolean =
         sensorManager.getDefaultSensor(tipo) != null

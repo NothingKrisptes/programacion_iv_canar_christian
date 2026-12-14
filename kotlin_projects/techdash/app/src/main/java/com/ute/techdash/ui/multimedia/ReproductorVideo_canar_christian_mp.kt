@@ -45,7 +45,7 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 
 @Composable
-fun ReproductorVideo(
+fun ReproductorVideoCanar(
     uri:      Uri,
     modifier: Modifier = Modifier
 ) {
@@ -95,12 +95,12 @@ fun ReproductorVideo(
         )
 
         // Controles personalizados
-        ControlesVideo(reproductor = reproductor)
+        ControlesVideoCanar(reproductor = reproductor)
     }
 }
 
 @Composable
-fun ControlesVideo(reproductor: Player) {
+fun ControlesVideoCanar(reproductor: Player) {
     var reproduciendo by remember { mutableStateOf(reproductor.isPlaying) }
     var progreso      by remember { mutableFloatStateOf(0f) }
     var duracion      by remember { mutableLongStateOf(0L) }
@@ -146,7 +146,7 @@ fun ControlesVideo(reproductor: Player) {
             ) {
                 // Tiempo actual / duración
                 Text(
-                    "${formatearTiempo(reproductor.currentPosition)} / ${formatearTiempo(duracion)}",
+                    "${formatearTiempoCanar(reproductor.currentPosition)} / ${formatearTiempoCanar(duracion)}",
                     color = Color.White,
                     style = MaterialTheme.typography.labelMedium
                 )
@@ -188,7 +188,7 @@ fun ControlesVideo(reproductor: Player) {
     }
 }
 
-fun formatearTiempo(ms: Long): String {
+fun formatearTiempoCanar(ms: Long): String {
     if (ms <= 0) return "0:00"
     val seg  = (ms / 1000) % 60
     val min  = (ms / 1000) / 60

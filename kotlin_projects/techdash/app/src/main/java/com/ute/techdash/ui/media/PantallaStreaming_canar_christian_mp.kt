@@ -34,25 +34,25 @@ import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaStreaming() {
-    var modo by remember { mutableStateOf<ModoMedia>("video") }
+fun PantallaStreamingCanar() {
+    var modo by remember { mutableStateOf<ModoMediaCanar>("video") }
 
     // Playlists de ejemplo: audios sobre cuidado y adopción de mascotas
     val playlistAudio = remember {
         listOf(
-            PistaAudio(
+            PistaAudioCanar(
                 id       = 1,
                 titulo   = "Cuidados básicos de tu mascota",
                 artista  = "Refugio Huellitas",
                 urlAudio = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
             ),
-            PistaAudio(
+            PistaAudioCanar(
                 id       = 2,
                 titulo   = "Consejos para adoptar",
                 artista  = "Refugio Huellitas",
                 urlAudio = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
             ),
-            PistaAudio(
+            PistaAudioCanar(
                 id       = 3,
                 titulo   = "Alimentación saludable",
                 artista  = "Refugio Huellitas",
@@ -93,8 +93,8 @@ fun PantallaStreaming() {
                 "video" -> {
                     Column(modifier = Modifier.fillMaxSize()) {
                         // Reproductor de video sobre adopción y cuidado
-                        ReproductorVideoUrl(
-                            url      = MediaEjemplos.VIDEO_MP4,
+                        ReproductorVideoUrlCanar(
+                            url      = MediaEjemplosCanar.VIDEO_MP4,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(16f / 9f)
@@ -129,7 +129,7 @@ fun PantallaStreaming() {
                             .fillMaxSize()
                             .verticalScroll(rememberScrollState())
                     ) {
-                        ReproductorAudio(
+                        ReproductorAudioCanar(
                             playlist = playlistAudio,
                         )
                     }
@@ -140,4 +140,4 @@ fun PantallaStreaming() {
 }
 
 // Alias de tipo para el modo de media
-private typealias ModoMedia = String
+private typealias ModoMediaCanar = String

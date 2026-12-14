@@ -37,8 +37,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.ute.techdash.notificaciones.TokenFcmRepository
-import com.ute.techdash.utils.PreferenciasRepository
+import com.ute.techdash.notificaciones.TokenFcmRepositoryCanar
+import com.ute.techdash.utils.PreferenciasRepositoryCanar
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -47,13 +47,13 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaConfigFCM(
+fun PantallaConfigFCMCanar(
     // El ViewModel recibe un repositorio por constructor: sin factory, viewModel() falla en ejecución
-    vm: NotificacionesViewModel = LocalContext.current.applicationContext.let { appContext ->
+    vm: NotificacionesViewModelCanar = LocalContext.current.applicationContext.let { appContext ->
         viewModel(
             factory = viewModelFactory {
                 initializer {
-                    NotificacionesViewModel(TokenFcmRepository(PreferenciasRepository(appContext)))
+                    NotificacionesViewModelCanar(TokenFcmRepositoryCanar(PreferenciasRepositoryCanar(appContext)))
                 }
             }
         )
@@ -160,8 +160,8 @@ fun PantallaConfigFCM(
     }
 }
 
-class NotificacionesViewModel(
-    private val tokenRepo: TokenFcmRepository
+class NotificacionesViewModelCanar(
+    private val tokenRepo: TokenFcmRepositoryCanar
 ) : ViewModel() {
 
     private val _token = MutableStateFlow("")

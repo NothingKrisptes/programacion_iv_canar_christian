@@ -7,17 +7,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import com.ute.techdash.utils.PermisosHelper
+import com.ute.techdash.utils.PermisosHelperCanar
 
 @Composable
-fun VerificarPermisoCamara(
+fun VerificarPermisoCamaraCanar(
     contenidoConPermiso:  @Composable () -> Unit,
     contenidoSinPermiso:  @Composable (onSolicitar: () -> Unit) -> Unit
 ) {
     val context = LocalContext.current
     var permisoConcedido by remember {
         mutableStateOf(
-            PermisosHelper.tienePermiso(context, android.Manifest.permission.CAMERA)
+            PermisosHelperCanar.tienePermiso(context, android.Manifest.permission.CAMERA)
         )
     }
 

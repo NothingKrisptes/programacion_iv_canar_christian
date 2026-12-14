@@ -48,9 +48,9 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaAjustes() {
+fun PantallaAjustesCanar() {
     val context = LocalContext.current
-    val vm: AjustesViewModel = viewModel(factory = AjustesViewModel.factory(context))
+    val vm: AjustesViewModelCanar = viewModel(factory = AjustesViewModelCanar.factory(context))
     val modoOscuro    by vm.modoOscuro.collectAsStateWithLifecycle(false)
     val nombre        by vm.nombreUsuario.collectAsStateWithLifecycle("")
     val fuente        by vm.tamanioFuente.collectAsStateWithLifecycle(16)

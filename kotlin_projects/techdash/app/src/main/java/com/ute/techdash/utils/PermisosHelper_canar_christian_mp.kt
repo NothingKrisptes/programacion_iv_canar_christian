@@ -3,7 +3,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
 
-object PermisosHelper {
+object PermisosHelperCanar {
 
     fun tienePermiso(context: Context, permiso: String): Boolean =
         ContextCompat.checkSelfPermission(context, permiso) ==

@@ -10,11 +10,11 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.ute.techdash.utils.PreferenciasRepository
+import com.ute.techdash.utils.PreferenciasRepositoryCanar
 import kotlinx.coroutines.launch
 
-class AjustesViewModel(
-    private val repositorio: PreferenciasRepository
+class AjustesViewModelCanar(
+    private val repositorio: PreferenciasRepositoryCanar
 ) : ViewModel() {
 
     val modoOscuro    by lazy { repositorio.modoOscuro }
@@ -41,7 +41,7 @@ class AjustesViewModel(
         fun factory(context: Context): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                AjustesViewModel(PreferenciasRepository(context)) as T
+                AjustesViewModelCanar(PreferenciasRepositoryCanar(context)) as T
         }
     }
 }

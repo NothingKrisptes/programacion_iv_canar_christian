@@ -6,23 +6,23 @@ import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    entities  = [TareaEntity::class, EtiquetaEntity::class],
+    entities  = [TareaEntityCanar::class, EtiquetaEntityCanar::class],
     version   = 1,
     exportSchema = false
 )
-abstract class AppDatabase : RoomDatabase() {
-    abstract fun tareasDao(): TareasDao
+abstract class AppDatabaseCanar : RoomDatabase() {
+    abstract fun tareasDao(): TareasDaoCanar
 
     companion object {
         @Volatile
-        private var INSTANCE: AppDatabase? = null
+        private var INSTANCE: AppDatabaseCanar? = null
 
-        fun getInstance(context: Context): AppDatabase {
+        fun getInstance(context: Context): AppDatabaseCanar {
             return INSTANCE ?: synchronized(this) {
                 val db = Room.databaseBuilder(
                     context.applicationContext,
-                    AppDatabase::class.java,
-                    "app_database"
+                    AppDatabaseCanar::class.java,
+                    "app_database_canar"
                 )
                     .addCallback(object : RoomDatabase.Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {

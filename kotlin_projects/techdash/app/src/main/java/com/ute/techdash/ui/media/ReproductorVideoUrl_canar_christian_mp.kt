@@ -62,7 +62,7 @@ import androidx.compose.material3.Button
 import androidx.compose.runtime.mutableIntStateOf
 
 
-object MediaEjemplos {
+object MediaEjemplosCanar {
     // Video MP4 directo
     const val VIDEO_MP4 =
         "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
@@ -81,7 +81,7 @@ object MediaEjemplos {
 }
 
 @Composable
-fun ReproductorVideoUrl(
+fun ReproductorVideoUrlCanar(
     url: String,
     modifier: Modifier = Modifier
 ) {
@@ -127,12 +127,12 @@ fun ReproductorVideoUrl(
             surfaceType = SURFACE_TYPE_SURFACE_VIEW,
             modifier = Modifier.fillMaxSize()
         )
-        ControlesReproductor(reproductor = reproductor)
+        ControlesReproductorCanar(reproductor = reproductor)
     }
 }
 
 @Composable
-fun ControlesReproductor(reproductor: Player) {
+fun ControlesReproductorCanar(reproductor: Player) {
     var reproduciendo by remember { mutableStateOf(reproductor.isPlaying) }
     var progreso by remember { mutableFloatStateOf(0f) }
     var buffering by remember { mutableStateOf(false) }
@@ -227,7 +227,7 @@ fun ControlesReproductor(reproductor: Player) {
                 ) {
                     // Tiempo
                     Text(
-                        text = "${formatearTiempo(reproductor.currentPosition)} / ${formatearTiempo(duracion)}",
+                        text = "${formatearTiempoCanar(reproductor.currentPosition)} / ${formatearTiempoCanar(duracion)}",
                         color = Color.White,
                         style = MaterialTheme.typography.labelSmall
                     )
@@ -299,7 +299,7 @@ fun ControlesReproductor(reproductor: Player) {
 }
 
 @Composable
-fun ReproductorConManejadorErrores(url: String) {
+fun ReproductorConManejadorErroresCanar(url: String) {
     val context = LocalContext.current
     var estadoError by remember { mutableStateOf<String?>(null) }
     var intentos    by remember { mutableIntStateOf(0) }
@@ -364,11 +364,11 @@ fun ReproductorConManejadorErrores(url: String) {
                 surfaceType = SURFACE_TYPE_SURFACE_VIEW,
                 modifier    = Modifier.fillMaxSize()
             )
-            ControlesReproductor(reproductor)
+            ControlesReproductorCanar(reproductor)
         }
     }
 }
-fun formatearTiempo(ms: Long): String {
+fun formatearTiempoCanar(ms: Long): String {
     if (ms <= 0L) return "0:00"
     val seg = (ms / 1000) % 60
     val min = (ms / 1000) / 60

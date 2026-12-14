@@ -31,8 +31,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
-fun BannerConectividad(
-    repositorio: ConectividadRepository
+fun BannerConectividadCanar(
+    repositorio: ConectividadRepositoryCanar
 ) {
     val estadoRed by repositorio.conectividadFlow()
         .collectAsStateWithLifecycle(
@@ -40,7 +40,7 @@ fun BannerConectividad(
         )
 
     AnimatedVisibility(
-        visible = estadoRed == EstadoRed.SIN_CONEXION,
+        visible = estadoRed == EstadoRedCanar.SIN_CONEXION,
         enter   = slideInVertically { -it } + fadeIn(),
         exit    = slideOutVertically { -it } + fadeOut()
     ) {
@@ -72,7 +72,7 @@ fun BannerConectividad(
     var ultimoEstado by remember { mutableStateOf(estadoRed) }
 
     LaunchedEffect(estadoRed) {
-        if (ultimoEstado == EstadoRed.SIN_CONEXION && estadoRed != EstadoRed.SIN_CONEXION) {
+        if (ultimoEstado == EstadoRedCanar.SIN_CONEXION && estadoRed != EstadoRedCanar.SIN_CONEXION) {
             mostrarConectado = true
             kotlinx.coroutines.delay(2000)
             mostrarConectado = false

@@ -38,84 +38,84 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.ute.techdash.ui.TechDashNavGraph
-import com.ute.techdash.ui.ajustes.PantallaAjustes
-import com.ute.techdash.ui.hardware.DashboardHardware
-import com.ute.techdash.ui.hardware.PantallaMenu
-import com.ute.techdash.ui.hardware.gps.PantallaGPS
-import com.ute.techdash.ui.hardware.red.BannerConectividad
-import com.ute.techdash.ui.hardware.red.ConectividadRepository
-import com.ute.techdash.ui.hardware.sensores.PantallaSensores
-import com.ute.techdash.ui.media.PantallaStreaming
-import com.ute.techdash.ui.multimedia.PantallaMultimedia
-import com.ute.techdash.ui.notificaciones.PantallaConfigFCM
-import com.ute.techdash.ui.notificaciones.PantallaNotificacionesLocales
-import com.ute.techdash.ui.permisos.PantallaConPermiso
-import com.ute.techdash.ui.permisos.PantallaPermisos
-import com.ute.techdash.ui.permisos.SolicitarPermisosMultiples
-import com.ute.techdash.ui.tareas.PantallaTareas
-import com.ute.techdash.ui.theme.TechDashTheme
+import com.ute.techdash.ui.TechDashNavGraphCanar
+import com.ute.techdash.ui.ajustes.PantallaAjustesCanar
+import com.ute.techdash.ui.hardware.DashboardHardwareCanar
+import com.ute.techdash.ui.hardware.PantallaMenuCanar
+import com.ute.techdash.ui.hardware.gps.PantallaGPSCanar
+import com.ute.techdash.ui.hardware.red.BannerConectividadCanar
+import com.ute.techdash.ui.hardware.red.ConectividadRepositoryCanar
+import com.ute.techdash.ui.hardware.sensores.PantallaSensoresCanar
+import com.ute.techdash.ui.media.PantallaStreamingCanar
+import com.ute.techdash.ui.multimedia.PantallaMultimediaCanar
+import com.ute.techdash.ui.notificaciones.PantallaConfigFCMCanar
+import com.ute.techdash.ui.notificaciones.PantallaNotificacionesLocalesCanar
+import com.ute.techdash.ui.permisos.PantallaConPermisoCanar
+import com.ute.techdash.ui.permisos.PantallaPermisosCanar
+import com.ute.techdash.ui.permisos.SolicitarPermisosMultiplesCanar
+import com.ute.techdash.ui.tareas.PantallaTareasCanar
+import com.ute.techdash.ui.theme.TechDashThemeCanar
 
-class MainActivity : ComponentActivity() {
+class MainActivityCanar : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            TechDashTheme {
+            TechDashThemeCanar {
                 // ◀ CAMBIA AQUÍ para probar cada pantalla del Refugio Huellitas:
                 // (deja SOLO una línea activa; descomenta la que quieras ver)
-                // TechDashNavGraph()                // <-- Tu navegación anterior queda guardada aquí
-                TechDashApp()                        // ← activo: panel + GPS + sensores + streaming con banner de red
-                // PantallaGPS()                     // Refugio cercano (GPS)
-                // PantallaSensores()                // Actividad de la mascota y luz ambiente
-                // PantallaStreaming()               // Videos y audio de adopción
-                // DashboardHardware()               // Panel de hardware
-                // PantallaAjustes()                 // Ajustes del adoptante
-                // PantallaTareas()                  // Tareas de cuidado (Room)
-                // PantallaMultimedia()              // Fotos y videos de mascotas
-                // PantallaNotificacionesLocales()   // Recordatorios locales
-                // PantallaConfigFCM()               // Notificaciones push (FCM)
-                // PantallaPermisos()                // Permisos
-                // PantallaConPermiso()              // Permiso de cámara
-                // SolicitarPermisosMultiples()      // Permisos múltiples
+                // TechDashNavGraphCanar()           // <-- Tu navegación anterior queda guardada aquí
+                TechDashAppCanar()                   // ← activo: panel + GPS + sensores + streaming con banner de red
+                // PantallaGPSCanar()                // Refugio cercano (GPS)
+                // PantallaSensoresCanar()           // Actividad de la mascota y luz ambiente
+                // PantallaStreamingCanar()          // Videos y audio de adopción
+                // DashboardHardwareCanar()          // Panel de hardware
+                // PantallaAjustesCanar()            // Ajustes del adoptante
+                // PantallaTareasCanar()             // Tareas de cuidado (Room)
+                // PantallaMultimediaCanar()         // Fotos y videos de mascotas
+                // PantallaNotificacionesLocalesCanar() // Recordatorios locales
+                // PantallaConfigFCMCanar()          // Notificaciones push (FCM)
+                // PantallaPermisosCanar()           // Permisos
+                // PantallaConPermisoCanar()         // Permiso de cámara
+                // SolicitarPermisosMultiplesCanar() // Permisos múltiples
             }
         }
     }
 }
 
 @Composable
-fun TechDashApp() {
+fun TechDashAppCanar() {
     val navController = rememberNavController()
     val contexto = LocalContext.current
-    val repositorioRed = remember { ConectividadRepository(contexto) }
+    val repositorioRed = remember { ConectividadRepositoryCanar(contexto) }
 
     // El banner de red envuelve toda la app
     Column {
-        BannerConectividad(repositorioRed)
+        BannerConectividadCanar(repositorioRed)
 
         NavHost(navController, startDestination = "dashboard") {
-            composable("dashboard") { PantallaDashboard(navController) }
-            composable("gps")       { PantallaGPS() }
-            composable("sensores")  { PantallaSensores() }
-            composable("streaming") { PantallaStreaming() }
-            // ◀ Descomenta una ruta (y su tarjeta en PantallaDashboard) para activarla:
-            // composable("hardware")       { DashboardHardware() }
-            // composable("ajustes")        { PantallaAjustes() }
-            // composable("tareas")         { PantallaTareas() }
-            // composable("multimedia")     { PantallaMultimedia() }
-            // composable("notificaciones") { PantallaNotificacionesLocales() }
-            // composable("fcm")            { PantallaConfigFCM() }
-            // composable("permisos")       { PantallaPermisos() }
-            // composable("permiso_camara") { PantallaConPermiso() }
-            // composable("permisos_multiples") { SolicitarPermisosMultiples() }
-            // composable("menu")           { PantallaMenu(navController) }
+            composable("dashboard") { PantallaDashboardCanar(navController) }
+            composable("gps")       { PantallaGPSCanar() }
+            composable("sensores")  { PantallaSensoresCanar() }
+            composable("streaming") { PantallaStreamingCanar() }
+            // ◀ Descomenta una ruta (y su tarjeta en PantallaDashboardCanar) para activarla:
+            // composable("hardware")       { DashboardHardwareCanar() }
+            // composable("ajustes")        { PantallaAjustesCanar() }
+            // composable("tareas")         { PantallaTareasCanar() }
+            // composable("multimedia")     { PantallaMultimediaCanar() }
+            // composable("notificaciones") { PantallaNotificacionesLocalesCanar() }
+            // composable("fcm")            { PantallaConfigFCMCanar() }
+            // composable("permisos")       { PantallaPermisosCanar() }
+            // composable("permiso_camara") { PantallaConPermisoCanar() }
+            // composable("permisos_multiples") { SolicitarPermisosMultiplesCanar() }
+            // composable("menu")           { PantallaMenuCanar(navController) }
         }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaDashboard(navController: NavController) {
+fun PantallaDashboardCanar(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(title = { Text("Refugio Huellitas", fontWeight = FontWeight.Bold) })
@@ -128,36 +128,36 @@ fun PantallaDashboard(navController: NavController) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            TarjetaModulo(
+            TarjetaModuloCanar(
                 titulo = "Refugio cercano",
                 subtitulo = "Tu ubicación para visitar a tu mascota",
                 icono = Icons.Default.LocationOn,
                 color = MaterialTheme.colorScheme.primaryContainer,
                 onClick = { navController.navigate("gps") }
             )
-            TarjetaModulo(
+            TarjetaModuloCanar(
                 titulo = "Actividad de la mascota",
                 subtitulo = "Acelerómetro, giroscopio y luz ambiente",
                 icono = Icons.Default.Sensors,
                 color = MaterialTheme.colorScheme.secondaryContainer,
                 onClick = { navController.navigate("sensores") }
             )
-            TarjetaModulo(
+            TarjetaModuloCanar(
                 titulo = "Videos y audio de adopción",
                 subtitulo = "Streaming sobre cuidado de mascotas",
                 icono = Icons.Default.PlayCircle,
                 color = MaterialTheme.colorScheme.tertiaryContainer,
                 onClick = { navController.navigate("streaming") }
             )
-            // ◀ Tarjetas extra: descomenta junto con su ruta en el NavHost de TechDashApp
-            // TarjetaModulo(
+            // ◀ Tarjetas extra: descomenta junto con su ruta en el NavHost de TechDashAppCanar
+            // TarjetaModuloCanar(
             //     titulo = "Tareas de cuidado",
             //     subtitulo = "Alimentar, vacunar y pasear",
             //     icono = Icons.Default.PlayCircle,   // cambia el ícono si quieres
             //     color = MaterialTheme.colorScheme.primaryContainer,
             //     onClick = { navController.navigate("tareas") }
             // )
-            // TarjetaModulo(
+            // TarjetaModuloCanar(
             //     titulo = "Ajustes del adoptante",
             //     subtitulo = "Preferencias y notificaciones",
             //     icono = Icons.Default.Sensors,      // cambia el ícono si quieres
@@ -169,7 +169,7 @@ fun PantallaDashboard(navController: NavController) {
 }
 
 @Composable
-private fun TarjetaModulo(
+private fun TarjetaModuloCanar(
     titulo: String,
     subtitulo: String,
     icono: ImageVector,

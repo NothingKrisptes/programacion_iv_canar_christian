@@ -42,7 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
-private data class MenuDestino(
+private data class MenuDestinoCanar(
     val ruta: String,
     val titulo: String,
     val descripcion: String,
@@ -51,11 +51,11 @@ private data class MenuDestino(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaMenu(navController: NavController) {
+fun PantallaMenuCanar(navController: NavController) {
     val destinos = listOf(
-        MenuDestino("gps",       "Refugio cercano",        "Ubicación para visitar a tu mascota",  Icons.Default.LocationOn),
-        MenuDestino("sensores",  "Actividad",   "Movimiento de la mascota y luz del ambiente",    Icons.Default.Sensors),
-        MenuDestino("dashboard", "Panel del refugio",  "Vista unificada del refugio",    Icons.Default.Dashboard)
+        MenuDestinoCanar("gps",       "Refugio cercano",        "Ubicación para visitar a tu mascota",  Icons.Default.LocationOn),
+        MenuDestinoCanar("sensores",  "Actividad",   "Movimiento de la mascota y luz del ambiente",    Icons.Default.Sensors),
+        MenuDestinoCanar("dashboard", "Panel del refugio",  "Vista unificada del refugio",    Icons.Default.Dashboard)
     )
 
     Scaffold(
@@ -118,7 +118,7 @@ fun PantallaMenu(navController: NavController) {
                 verticalArrangement   = Arrangement.spacedBy(12.dp)
             ) {
                 items(destinos) { destino ->
-                    TarjetaMenu(destino = destino) { navController.navigate(destino.ruta) }
+                    TarjetaMenuCanar(destino = destino) { navController.navigate(destino.ruta) }
                 }
             }
         }
@@ -126,7 +126,7 @@ fun PantallaMenu(navController: NavController) {
 }
 
 @Composable
-private fun TarjetaMenu(destino: MenuDestino, onClick: () -> Unit) {
+private fun TarjetaMenuCanar(destino: MenuDestinoCanar, onClick: () -> Unit) {
     var presionado by remember { mutableStateOf(false) }
     val escala by animateFloatAsState(
         targetValue    = if (presionado) 0.93f else 1f,

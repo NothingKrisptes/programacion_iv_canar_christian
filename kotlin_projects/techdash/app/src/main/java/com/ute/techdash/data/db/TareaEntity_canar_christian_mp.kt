@@ -6,7 +6,7 @@ import androidx.room.Relation
 
 // Tabla: tareas (tareas de cuidado de las mascotas)
 @Entity(tableName = "tareas")
-data class TareaEntity(
+data class TareaEntityCanar(
     @PrimaryKey(autoGenerate = true)
     val id:          Int     = 0,
     val titulo:      String,
@@ -19,7 +19,7 @@ data class TareaEntity(
 
 // Tabla: etiquetas (Salud, Alimentación, Paseo, Adopción)
 @Entity(tableName = "etiquetas")
-data class EtiquetaEntity(
+data class EtiquetaEntityCanar(
     @PrimaryKey(autoGenerate = true)
     val id:     Int    = 0,
     val nombre: String,
@@ -27,11 +27,11 @@ data class EtiquetaEntity(
 )
 
 // Relación: tarea de cuidado con su etiqueta (join)
-data class TareaConEtiqueta(
-    @Embedded val tarea:     TareaEntity,
+data class TareaConEtiquetaCanar(
+    @Embedded val tarea:     TareaEntityCanar,
     @Relation(
         parentColumn = "etiqueta",
         entityColumn = "nombre"
     )
-    val etiquetaObj: EtiquetaEntity?
+    val etiquetaObj: EtiquetaEntityCanar?
 )

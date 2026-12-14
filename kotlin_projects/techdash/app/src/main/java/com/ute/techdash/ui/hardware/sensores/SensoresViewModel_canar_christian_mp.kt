@@ -11,19 +11,19 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-data class SensoresState(
-    val acelerometro: DatoAcelerometro? = null,
-    val giroscopio:   DatoGiroscopio?   = null,
-    val luz:          DatoLuz?           = null,
+data class SensoresStateCanar(
+    val acelerometro: DatoAcelerometroCanar? = null,
+    val giroscopio:   DatoGiroscopioCanar?   = null,
+    val luz:          DatoLuzCanar?           = null,
     val activo:       Boolean            = false
 )
 
-class SensoresViewModel(
-    private val repositorio: SensoresRepository
+class SensoresViewModelCanar(
+    private val repositorio: SensoresRepositoryCanar
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(SensoresState())
-    val state: StateFlow<SensoresState> = _state.asStateFlow()
+    private val _state = MutableStateFlow(SensoresStateCanar())
+    val state: StateFlow<SensoresStateCanar> = _state.asStateFlow()
 
     private var jobs = listOf<Job>()
 
@@ -62,7 +62,7 @@ class SensoresViewModel(
         fun factory(context: Context) = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                SensoresViewModel(SensoresRepository(context)) as T
+                SensoresViewModelCanar(SensoresRepositoryCanar(context)) as T
         }
     }
 }

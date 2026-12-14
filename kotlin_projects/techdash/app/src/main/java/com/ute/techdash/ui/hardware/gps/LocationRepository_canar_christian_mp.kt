@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 
-data class UbicacionDato(
+data class UbicacionDatoCanar(
     val latitud:   Double,
     val longitud:  Double,
     val precision: Float,    // metros de precisión
@@ -26,7 +26,7 @@ data class UbicacionDato(
     val precisionTexto get() = "±${"%.0f".format(precision)}m"
 }
 
-fun Location.toUbicacionDato() = UbicacionDato(
+fun Location.toUbicacionDatoCanar() = UbicacionDatoCanar(
     latitud   = latitude,
     longitud  = longitude,
     precision = accuracy,
@@ -35,7 +35,7 @@ fun Location.toUbicacionDato() = UbicacionDato(
     timestamp = time
 )
 
-class LocationRepository(private val context: Context) {
+class LocationRepositoryCanar(private val context: Context) {
 
     private val clienteUbicacion: FusedLocationProviderClient =
         LocationServices.getFusedLocationProviderClient(context)
@@ -52,11 +52,11 @@ class LocationRepository(private val context: Context) {
 
     // Flow de ubicaciones continuas
     @SuppressLint("MissingPermission")
-    fun ubicacionFlow(): Flow<UbicacionDato> = callbackFlow {
+    fun ubicacionFlow(): Flow<UbicacionDatoCanar> = callbackFlow {
         val callback = object : LocationCallback() {
             override fun onLocationResult(resultado: LocationResult) {
                 resultado.lastLocation?.let { location ->
-                    trySend(location.toUbicacionDato())
+                    trySend(location.toUbicacionDatoCanar())
                 }
             }
         }
@@ -75,7 +75,7 @@ class LocationRepository(private val context: Context) {
 
     // Obtener la última ubicación conocida (instantánea)
     @SuppressLint("MissingPermission")
-    suspend fun ultimaUbicacionConocida(): UbicacionDato? {
-        return clienteUbicacion.lastLocation.await()?.toUbicacionDato()
+    suspend fun ultimaUbicacionConocida(): UbicacionDatoCanar? {
+        return clienteUbicacion.lastLocation.await()?.toUbicacionDatoCanar()
     }
 }

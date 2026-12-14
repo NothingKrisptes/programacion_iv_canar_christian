@@ -22,7 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun SelectorGaleria(
+fun SelectorGaleriaCanar(
     onImagenSeleccionada: (Uri) -> Unit
 ) {
     // PickVisualMedia — una sola imagen

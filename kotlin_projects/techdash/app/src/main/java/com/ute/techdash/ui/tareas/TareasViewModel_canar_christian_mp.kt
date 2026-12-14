@@ -3,9 +3,9 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.ute.techdash.data.db.AppDatabase
-import com.ute.techdash.data.db.TareaEntity
-import com.ute.techdash.data.db.TareasRepository
+import com.ute.techdash.data.db.AppDatabaseCanar
+import com.ute.techdash.data.db.TareaEntityCanar
+import com.ute.techdash.data.db.TareasRepositoryCanar
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -15,24 +15,24 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-data class TareasUiState(
-    val tareas:     List<TareaEntity> = emptyList(),
+data class TareasUiStateCanar(
+    val tareas:     List<TareaEntityCanar> = emptyList(),
     val pendientes: Int               = 0,
     val busqueda:   String            = "",
-    val filtro:     FiltroTareas      = FiltroTareas.TODAS
+    val filtro:     FiltroTareasCanar      = FiltroTareasCanar.TODAS
 )
 
-enum class FiltroTareas { TODAS, PENDIENTES, COMPLETADAS }
+enum class FiltroTareasCanar { TODAS, PENDIENTES, COMPLETADAS }
 
-class TareasViewModel(
-    private val repositorio: TareasRepository
+class TareasViewModelCanar(
+    private val repositorio: TareasRepositoryCanar
 ) : ViewModel() {
 
-    private val _filtro   = MutableStateFlow(FiltroTareas.TODAS)
+    private val _filtro   = MutableStateFlow(FiltroTareasCanar.TODAS)
     private val _busqueda = MutableStateFlow("")
 
     // Combinar filtro + búsqueda en un solo Flow de estado
-    val uiState: StateFlow<TareasUiState> = combine(
+    val uiState: StateFlow<TareasUiStateCanar> = combine(
         _filtro,
         _busqueda,
         repositorio.contadorPendientes
@@ -41,14 +41,14 @@ class TareasViewModel(
     }.flatMapLatest { (filtro, busqueda, pendientes) ->
         val flujoDatos = when {
             busqueda.isNotBlank() -> repositorio.buscar(busqueda)
-            filtro == FiltroTareas.PENDIENTES  ->
+            filtro == FiltroTareasCanar.PENDIENTES  ->
                 repositorio.tareasPendientes
-            filtro == FiltroTareas.COMPLETADAS ->
+            filtro == FiltroTareasCanar.COMPLETADAS ->
                 repositorio.todasLasTareas.map { it.filter { t -> t.completada } }
             else -> repositorio.todasLasTareas
         }
         flujoDatos.map { tareas ->
-            TareasUiState(
+            TareasUiStateCanar(
                 tareas     = tareas,
                 pendientes = pendientes,
                 busqueda   = busqueda,
@@ -58,22 +58,22 @@ class TareasViewModel(
     }.stateIn(
         scope            = viewModelScope,
         started          = SharingStarted.WhileSubscribed(5_000),
-        initialValue     = TareasUiState()
+        initialValue     = TareasUiStateCanar()
     )
 
     fun setBusqueda(q: String)       { _busqueda.value = q }
-    fun setFiltro(f: FiltroTareas)   { _filtro.value   = f }
+    fun setFiltro(f: FiltroTareasCanar)   { _filtro.value   = f }
 
     fun agregar(titulo: String, descripcion: String = "", prioridad: Int = 1) {
         if (titulo.isBlank()) return
         viewModelScope.launch { repositorio.agregar(titulo, descripcion, prioridad) }
     }
 
-    fun toggleCompletada(tarea: TareaEntity) {
+    fun toggleCompletada(tarea: TareaEntityCanar) {
         viewModelScope.launch { repositorio.toggleCompletada(tarea) }
     }
 
-    fun eliminar(tarea: TareaEntity) {
+    fun eliminar(tarea: TareaEntityCanar) {
         viewModelScope.launch { repositorio.eliminar(tarea) }
     }
 
@@ -85,8 +85,8 @@ class TareasViewModel(
         fun factory(context: Context): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                val db = AppDatabase.getInstance(context)
-                return TareasViewModel(TareasRepository(db.tareasDao())) as T
+                val db = AppDatabaseCanar.getInstance(context)
+                return TareasViewModelCanar(TareasRepositoryCanar(db.tareasDao())) as T
             }
         }
     }

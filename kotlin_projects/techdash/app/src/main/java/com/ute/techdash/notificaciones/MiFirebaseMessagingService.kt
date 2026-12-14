@@ -1,8 +1,9 @@
 package com.ute.techdash.notificaciones
 import android.app.ActivityManager
+import android.content.Intent
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
-import kotlin.text.get
+import com.ute.techdash.MainActivity
 
 class MiFirebaseMessagingService : FirebaseMessagingService() {
 

@@ -17,7 +17,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 
 @Composable
-fun VisorImagen(
+fun VisorImagenCanar(
     uri:      Uri?,
     modifier: Modifier = Modifier
 ) {

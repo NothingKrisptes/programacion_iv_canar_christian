@@ -7,14 +7,14 @@ import android.graphics.Color
 import android.os.Build
 
 // Identificadores de canales — constantes en un objeto
-object CanalNotificacion {
+object CanalNotificacionCanar {
     const val GENERAL       = "canal_general"
     const val RECORDATORIOS = "canal_recordatorios"
     const val DESCARGAS     = "canal_descargas"
     const val ALERTAS       = "canal_alertas"
 }
 
-fun crearCanalesNotificacion(context: Context) {
+fun crearCanalesNotificacionCanar(context: Context) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
 
     val manager = context.getSystemService(
@@ -23,7 +23,7 @@ fun crearCanalesNotificacion(context: Context) {
 
     val canales = listOf(
         NotificationChannel(
-            CanalNotificacion.GENERAL,
+            CanalNotificacionCanar.GENERAL,
             "General",
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
@@ -31,7 +31,7 @@ fun crearCanalesNotificacion(context: Context) {
         },
 
         NotificationChannel(
-            CanalNotificacion.RECORDATORIOS,
+            CanalNotificacionCanar.RECORDATORIOS,
             "Recordatorios",
             NotificationManager.IMPORTANCE_HIGH   // ← cabecera + sonido
         ).apply {
@@ -40,7 +40,7 @@ fun crearCanalesNotificacion(context: Context) {
         },
 
         NotificationChannel(
-            CanalNotificacion.DESCARGAS,
+            CanalNotificacionCanar.DESCARGAS,
             "Descargas",
             NotificationManager.IMPORTANCE_LOW    // ← sin sonido
         ).apply {
@@ -48,7 +48,7 @@ fun crearCanalesNotificacion(context: Context) {
         },
 
         NotificationChannel(
-            CanalNotificacion.ALERTAS,
+            CanalNotificacionCanar.ALERTAS,
             "Alertas urgentes",
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
@@ -63,9 +63,9 @@ fun crearCanalesNotificacion(context: Context) {
 }
 
 // Llamar en Application.onCreate() o en MainActivity.onCreate()
-class MiApp : Application() {
+class MiAppCanar : Application() {
     override fun onCreate() {
         super.onCreate()
-        crearCanalesNotificacion(this)
+        crearCanalesNotificacionCanar(this)
     }
 }

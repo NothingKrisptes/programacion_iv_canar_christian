@@ -35,7 +35,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
-private data class Destino(
+private data class DestinoCanar(
     val ruta: String,
     val titulo: String,
     val descripcion: String,
@@ -44,12 +44,12 @@ private data class Destino(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaDashboard(navController: NavController) {
+fun PantallaDashboardCanar(navController: NavController) {
     val destinos = listOf(
-        Destino("gps",      "Refugios", "Encuentra el refugio cercano",   Icons.Default.LocationOn),
-        Destino("sensores", "Actividad", "Movimiento y luz ambiente", Icons.Default.Sensors),
-        Destino("hardware", "Monitoreo", "Panel unificado del refugio", Icons.Default.Dashboard),
-        Destino("ajustes",  "Ajustes",  "Tema, nombre y fuente", Icons.Default.Settings)
+        DestinoCanar("gps",      "Refugios", "Encuentra el refugio cercano",   Icons.Default.LocationOn),
+        DestinoCanar("sensores", "Actividad", "Movimiento y luz ambiente", Icons.Default.Sensors),
+        DestinoCanar("hardware", "Monitoreo", "Panel unificado del refugio", Icons.Default.Dashboard),
+        DestinoCanar("ajustes",  "Ajustes",  "Tema, nombre y fuente", Icons.Default.Settings)
         // ← Checkpoint 2 añade "tareas" (cuidados) aquí
     )
 

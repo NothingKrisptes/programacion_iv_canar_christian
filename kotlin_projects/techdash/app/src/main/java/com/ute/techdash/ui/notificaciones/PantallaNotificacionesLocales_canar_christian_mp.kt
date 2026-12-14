@@ -34,11 +34,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import com.ute.techdash.notificaciones.NotificacionesHelper
+import com.ute.techdash.notificaciones.NotificacionesHelperCanar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaNotificacionesLocales() {
+fun PantallaNotificacionesLocalesCanar() {
     val context = LocalContext.current
     var permisoNotif by remember {
         mutableStateOf(
@@ -113,7 +113,7 @@ fun PantallaNotificacionesLocales() {
             item {
                 Button(
                     onClick = {
-                        NotificacionesHelper.simple(
+                        NotificacionesHelperCanar.simple(
                             context,
                             1,
                             "Hora de alimentar a Firulais",
@@ -130,7 +130,7 @@ fun PantallaNotificacionesLocales() {
             item {
                 Button(
                     onClick = {
-                        NotificacionesHelper.expandible(
+                        NotificacionesHelperCanar.expandible(
                             context,
                             2,
                             "Vacuna de Mishi",
@@ -150,7 +150,7 @@ fun PantallaNotificacionesLocales() {
             item {
                 Button(
                     onClick = {
-                        NotificacionesHelper.conBotones(
+                        NotificacionesHelperCanar.conBotones(
                             context,
                             3,
                             "Recordatorio de cuidado",
@@ -176,7 +176,7 @@ fun PantallaNotificacionesLocales() {
                         value = progreso.toFloat(),
                         onValueChange = {
                             progreso = it.toInt()
-                            NotificacionesHelper.conProgreso(
+                            NotificacionesHelperCanar.conProgreso(
                                 context,
                                 4,
                                 "Descargando fotos de las mascotas...",

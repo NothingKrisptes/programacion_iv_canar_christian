@@ -11,19 +11,19 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-data class UbicacionState(
-    val ubicacion:      UbicacionDato? = null,
+data class UbicacionStateCanar(
+    val ubicacion:      UbicacionDatoCanar? = null,
     val rastreando:     Boolean        = false,
     val error:          String?        = null,
-    val historial:      List<UbicacionDato> = emptyList()
+    val historial:      List<UbicacionDatoCanar> = emptyList()
 )
 
-class UbicacionViewModel(
-    private val repositorio: LocationRepository
+class UbicacionViewModelCanar(
+    private val repositorio: LocationRepositoryCanar
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(UbicacionState())
-    val state: StateFlow<UbicacionState> = _state.asStateFlow()
+    private val _state = MutableStateFlow(UbicacionStateCanar())
+    val state: StateFlow<UbicacionStateCanar> = _state.asStateFlow()
 
     private var jobRastreo: Job? = null
 
@@ -70,7 +70,7 @@ class UbicacionViewModel(
         fun factory(context: Context) = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                UbicacionViewModel(LocationRepository(context)) as T
+                UbicacionViewModelCanar(LocationRepositoryCanar(context)) as T
         }
     }
 }
