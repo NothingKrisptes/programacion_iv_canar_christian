@@ -1,11 +1,11 @@
 package com.ute.techdash.notificaciones
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.google.firebase.messaging.FirebaseMessaging
-import com.ute.techdash.utils.PreferenciasRepository
+import com.ute.techdash.utils.PreferenciasRepositoryCanar
 import kotlinx.coroutines.tasks.await
 
-class TokenFcmRepository(
-    private val preferencias: PreferenciasRepository  // DataStore de página 19
+class TokenFcmRepositoryCanar(
+    private val preferencias: PreferenciasRepositoryCanar  // DataStore de página 19
 ) {
     private val tokenKey = stringPreferencesKey("fcm_token")
 

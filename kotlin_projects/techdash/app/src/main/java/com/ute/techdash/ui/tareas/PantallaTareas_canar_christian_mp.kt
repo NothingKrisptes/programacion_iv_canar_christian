@@ -53,20 +53,20 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ute.techdash.data.db.TareaEntity
+import com.ute.techdash.data.db.TareaEntityCanar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaTareas() {
+fun PantallaTareasCanar() {
     val context = LocalContext.current
-    val vm: TareasViewModel = viewModel(factory = TareasViewModel.factory(context))
+    val vm: TareasViewModelCanar = viewModel(factory = TareasViewModelCanar.factory(context))
     val uiState     by vm.uiState.collectAsStateWithLifecycle()
     var mostrarForm by remember { mutableStateOf(false) }
     var tituloNueva by remember { mutableStateOf("") }
     var prioridadNueva by remember { mutableStateOf(1) }
 
     val snackbarState = remember { SnackbarHostState() }
-    var ultimaEliminada by remember { mutableStateOf<TareaEntity?>(null) }
+    var ultimaEliminada by remember { mutableStateOf<TareaEntityCanar?>(null) }
 
     Scaffold(
         topBar = {
@@ -122,15 +122,15 @@ fun PantallaTareas() {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding        = PaddingValues(horizontal = 16.dp)
             ) {
-                items(FiltroTareas.entries) { filtro ->
+                items(FiltroTareasCanar.entries) { filtro ->
                     FilterChip(
                         selected = uiState.filtro == filtro,
                         onClick  = { vm.setFiltro(filtro) },
                         label    = {
                             Text(when (filtro) {
-                                FiltroTareas.TODAS      -> "Todas"
-                                FiltroTareas.PENDIENTES -> "Pendientes"
-                                FiltroTareas.COMPLETADAS -> "Completadas"
+                                FiltroTareasCanar.TODAS      -> "Todas"
+                                FiltroTareasCanar.PENDIENTES -> "Pendientes"
+                                FiltroTareasCanar.COMPLETADAS -> "Completadas"
                             })
                         }
                     )
@@ -163,7 +163,7 @@ fun PantallaTareas() {
                 }
 
                 items(uiState.tareas, key = { it.id }) { tarea ->
-                    ItemTarea(
+                    ItemTareaCanar(
                         tarea        = tarea,
                         onToggle     = { vm.toggleCompletada(tarea) },
                         onEliminar   = {
@@ -238,8 +238,8 @@ fun PantallaTareas() {
 }
 
 @Composable
-fun ItemTarea(
-    tarea:      TareaEntity,
+fun ItemTareaCanar(
+    tarea:      TareaEntityCanar,
     onToggle:   () -> Unit,
     onEliminar: () -> Unit
 ) {

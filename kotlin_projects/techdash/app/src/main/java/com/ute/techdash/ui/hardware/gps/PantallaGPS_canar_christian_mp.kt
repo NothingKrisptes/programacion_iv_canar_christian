@@ -42,19 +42,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ute.techdash.utils.PermisosHelper
+import com.ute.techdash.utils.PermisosHelperCanar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaGPS() {
+fun PantallaGPSCanar() {
     val context = LocalContext.current
-    val vm: UbicacionViewModel = viewModel(factory = UbicacionViewModel.factory(context))
+    val vm: UbicacionViewModelCanar = viewModel(factory = UbicacionViewModelCanar.factory(context))
     val state   by vm.state.collectAsStateWithLifecycle()
 
     // Verificar permiso de ubicación
     var tienePermiso by remember {
         mutableStateOf(
-            PermisosHelper.tienePermiso(
+            PermisosHelperCanar.tienePermiso(
                 context, android.Manifest.permission.ACCESS_FINE_LOCATION
             )
         )

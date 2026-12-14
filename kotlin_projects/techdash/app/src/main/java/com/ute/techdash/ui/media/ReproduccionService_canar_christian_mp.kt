@@ -17,7 +17,7 @@ import androidx.media3.session.MediaSessionService
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.MoreExecutors
 
-class ReproduccionService : MediaSessionService() {
+class ReproduccionServiceCanar : MediaSessionService() {
 
     private var mediaSession: MediaSession? = null
     private lateinit var reproductor: ExoPlayer
@@ -55,14 +55,14 @@ class ReproduccionService : MediaSessionService() {
 
 // Función de nivel superior (fuera de la clase) para usarla en tus pantallas
 @Composable
-fun rememberMediaController(): MediaController? {
+fun rememberMediaControllerCanar(): MediaController? {
     val context = LocalContext.current
     var controlador by remember { mutableStateOf<MediaController?>(null) }
 
     DisposableEffect(context) {
         val token = SessionToken(
             context,
-            ComponentName(context, ReproduccionService::class.java)
+            ComponentName(context, ReproduccionServiceCanar::class.java)
         )
 
         val futuro = MediaController.Builder(context, token)

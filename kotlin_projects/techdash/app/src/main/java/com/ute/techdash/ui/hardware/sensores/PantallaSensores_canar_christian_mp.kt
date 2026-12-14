@@ -42,9 +42,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaSensores() {
+fun PantallaSensoresCanar() {
     val context = LocalContext.current
-    val vm: SensoresViewModel = viewModel(factory = SensoresViewModel.factory(context))
+    val vm: SensoresViewModelCanar = viewModel(factory = SensoresViewModelCanar.factory(context))
     val state by vm.state.collectAsStateWithLifecycle()
 
     // Iniciar/detener con el ciclo de vida del composable

@@ -6,7 +6,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.ute.techdash.R
 
-object NotificacionesHelper {
+object NotificacionesHelperCanar {
 
     // Notificación simple
     fun simple(
@@ -14,7 +14,7 @@ object NotificacionesHelper {
         id:       Int,
         titulo:   String,
         mensaje:  String,
-        canal:    String = CanalNotificacion.GENERAL
+        canal:    String = CanalNotificacionCanar.GENERAL
     ) {
         val notif = NotificationCompat.Builder(context, canal)
             .setSmallIcon(R.drawable.ic_notification)
@@ -41,7 +41,7 @@ object NotificacionesHelper {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val notif = NotificationCompat.Builder(context, CanalNotificacion.GENERAL)
+        val notif = NotificationCompat.Builder(context, CanalNotificacionCanar.GENERAL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(titulo)
             .setContentText(mensaje)
@@ -61,7 +61,7 @@ object NotificacionesHelper {
         resumen:   String,
         textoLargo: String
     ) {
-        val notif = NotificationCompat.Builder(context, CanalNotificacion.GENERAL)
+        val notif = NotificationCompat.Builder(context, CanalNotificacionCanar.GENERAL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(titulo)
             .setContentText(resumen)
@@ -86,7 +86,7 @@ object NotificacionesHelper {
         progreso:   Int,    // 0..100
         completa:   Boolean = false
     ) {
-        val notif = NotificationCompat.Builder(context, CanalNotificacion.DESCARGAS)
+        val notif = NotificationCompat.Builder(context, CanalNotificacionCanar.DESCARGAS)
             .setSmallIcon(R.drawable.ic_download)
             .setContentTitle(titulo)
             .setContentText(if (completa) "Completado" else "$progreso%")
@@ -107,12 +107,12 @@ object NotificacionesHelper {
         mensaje:  String,
         tareaId:  Int
     ) {
-        val intentCompletar = Intent(context, AccionesNotificacionReceiver::class.java).apply {
+        val intentCompletar = Intent(context, AccionesNotificacionReceiverCanar::class.java).apply {
             action = "COMPLETAR_TAREA"
             putExtra("tarea_id", tareaId)
             putExtra("notif_id", id)
         }
-        val intentEliminar  = Intent(context, AccionesNotificacionReceiver::class.java).apply {
+        val intentEliminar  = Intent(context, AccionesNotificacionReceiverCanar::class.java).apply {
             action = "ELIMINAR_TAREA"
             putExtra("tarea_id", tareaId)
             putExtra("notif_id", id)
@@ -124,7 +124,7 @@ object NotificacionesHelper {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
 
-        val notif = NotificationCompat.Builder(context, CanalNotificacion.RECORDATORIOS)
+        val notif = NotificationCompat.Builder(context, CanalNotificacionCanar.RECORDATORIOS)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(titulo)
             .setContentText(mensaje)

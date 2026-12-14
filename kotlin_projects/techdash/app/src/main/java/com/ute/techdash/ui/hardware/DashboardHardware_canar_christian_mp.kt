@@ -32,36 +32,36 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.ute.techdash.ui.hardware.red.BannerConectividad
-import com.ute.techdash.ui.hardware.red.ConectividadRepository
-import com.ute.techdash.ui.hardware.red.EstadoRed
-import com.ute.techdash.ui.hardware.sensores.DatoAcelerometro
-import com.ute.techdash.ui.hardware.sensores.DatoLuz
-import com.ute.techdash.ui.hardware.sensores.SensoresRepository
+import com.ute.techdash.ui.hardware.red.BannerConectividadCanar
+import com.ute.techdash.ui.hardware.red.ConectividadRepositoryCanar
+import com.ute.techdash.ui.hardware.red.EstadoRedCanar
+import com.ute.techdash.ui.hardware.sensores.DatoAcelerometroCanar
+import com.ute.techdash.ui.hardware.sensores.DatoLuzCanar
+import com.ute.techdash.ui.hardware.sensores.SensoresRepositoryCanar
 import kotlinx.coroutines.flow.catch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DashboardHardware() {
+fun DashboardHardwareCanar() {
     val context = LocalContext.current
-    val repositorioRed      = remember { ConectividadRepository(context) }
-    val repositorioSensores = remember { SensoresRepository(context) }
+    val repositorioRed      = remember { ConectividadRepositoryCanar(context) }
+    val repositorioSensores = remember { SensoresRepositoryCanar(context) }
 
     val estadoRed by repositorioRed.conectividadFlow()
         .collectAsStateWithLifecycle(initialValue = repositorioRed.estadoActual())
 
     val acelerometro by repositorioSensores.acelerometroFlow()
-        .catch { emit(DatoAcelerometro(0f, 0f, 0f)) }
+        .catch { emit(DatoAcelerometroCanar(0f, 0f, 0f)) }
         .collectAsStateWithLifecycle(initialValue = null)
 
     val luz by repositorioSensores.luzAmbienteFlow()
-        .catch { emit(DatoLuz(0f)) }
+        .catch { emit(DatoLuzCanar(0f)) }
         .collectAsStateWithLifecycle(initialValue = null)
 
     Scaffold(
         topBar = {
             Column {
-                BannerConectividad(repositorioRed)
+                BannerConectividadCanar(repositorioRed)
                 TopAppBar(
                     title = { Text("Panel del refugio", fontWeight = FontWeight.Bold) }
                 )
@@ -83,13 +83,13 @@ fun DashboardHardware() {
                     ) {
                         Icon(
                             when (estadoRed) {
-                                EstadoRed.CONECTADO_WIFI  -> Icons.Default.Wifi
-                                EstadoRed.CONECTADO_DATOS -> Icons.Default.SignalCellularAlt
-                                EstadoRed.SIN_CONEXION    -> Icons.Default.WifiOff
+                                EstadoRedCanar.CONECTADO_WIFI  -> Icons.Default.Wifi
+                                EstadoRedCanar.CONECTADO_DATOS -> Icons.Default.SignalCellularAlt
+                                EstadoRedCanar.SIN_CONEXION    -> Icons.Default.WifiOff
                             },
                             contentDescription = null,
                             tint = when (estadoRed) {
-                                EstadoRed.SIN_CONEXION -> MaterialTheme.colorScheme.error
+                                EstadoRedCanar.SIN_CONEXION -> MaterialTheme.colorScheme.error
                                 else                   -> MaterialTheme.colorScheme.primary
                             },
                             modifier = Modifier.size(36.dp)
@@ -98,9 +98,9 @@ fun DashboardHardware() {
                             Text("Conexión", fontWeight = FontWeight.SemiBold)
                             Text(
                                 when (estadoRed) {
-                                    EstadoRed.CONECTADO_WIFI  -> "WiFi conectado"
-                                    EstadoRed.CONECTADO_DATOS -> "Datos móviles"
-                                    EstadoRed.SIN_CONEXION    -> "Sin conexión"
+                                    EstadoRedCanar.CONECTADO_WIFI  -> "WiFi conectado"
+                                    EstadoRedCanar.CONECTADO_DATOS -> "Datos móviles"
+                                    EstadoRedCanar.SIN_CONEXION    -> "Sin conexión"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant

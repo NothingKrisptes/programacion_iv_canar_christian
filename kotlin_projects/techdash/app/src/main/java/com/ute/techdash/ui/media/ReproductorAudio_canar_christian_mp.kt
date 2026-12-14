@@ -57,7 +57,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import coil.compose.AsyncImage
 import kotlinx.coroutines.delay
 
-data class PistaAudio(
+data class PistaAudioCanar(
     val id: Int,
     val titulo: String,
     val artista: String,
@@ -67,8 +67,8 @@ data class PistaAudio(
 )
 
 @Composable
-fun ReproductorAudio(
-    playlist: List<PistaAudio>,
+fun ReproductorAudioCanar(
+    playlist: List<PistaAudioCanar>,
     modifier: Modifier = Modifier,
     seekToMediaItem: ExoPlayer.(Int) -> Unit = { seekToDefaultPosition(it) }
 ) {
@@ -181,12 +181,12 @@ fun ReproductorAudio(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = formatearTiempo(reproductor.currentPosition),
+                text = formatearTiempoCanar(reproductor.currentPosition),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = formatearTiempo(duracion),
+                text = formatearTiempoCanar(duracion),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

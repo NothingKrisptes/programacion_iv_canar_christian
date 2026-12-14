@@ -56,28 +56,28 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.ute.techdash.utils.PermisosHelper
+import com.ute.techdash.utils.PermisosHelperCanar
 
-// Llamamos ItemMedia (no MediaItem) para evitar conflicto de nombre con
+// Llamamos ItemMediaCanar (no MediaItem) para evitar conflicto de nombre con
 // androidx.media3.common.MediaItem que se importa en ReproductorVideo.kt
-sealed class ItemMedia {
-    data class Imagen(val uri: Uri) : ItemMedia()
-    data class Video(val uri: Uri)  : ItemMedia()
+sealed class ItemMediaCanar {
+    data class Imagen(val uri: Uri) : ItemMediaCanar()
+    data class Video(val uri: Uri)  : ItemMediaCanar()
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaMultimedia() {
+fun PantallaMultimediaCanar() {
     val context = LocalContext.current
 
     var mostrarCamara   by remember { mutableStateOf(false) }
-    var mediaSeleccionado by remember { mutableStateOf<ItemMedia?>(null) }
-    var galeriaItems    by remember { mutableStateOf<List<ItemMedia>>(emptyList()) }
+    var mediaSeleccionado by remember { mutableStateOf<ItemMediaCanar?>(null) }
+    var galeriaItems    by remember { mutableStateOf<List<ItemMediaCanar>>(emptyList()) }
 
     // Permiso de cámara: necesario para fotografiar a las mascotas
     var permisoCamara by remember {
         mutableStateOf(
-            PermisosHelper.tienePermiso(context, android.Manifest.permission.CAMERA)
+            PermisosHelperCanar.tienePermiso(context, android.Manifest.permission.CAMERA)
         )
     }
     val launcherPermisoCamara = rememberLauncherForActivityResult(
@@ -88,22 +88,22 @@ fun PantallaMultimedia() {
     val launcherImagen = rememberLauncherForActivityResult(
         ActivityResultContracts.PickMultipleVisualMedia(maxItems = 10)
     ) { uris ->
-        galeriaItems = galeriaItems + uris.map { ItemMedia.Imagen(it) }
+        galeriaItems = galeriaItems + uris.map { ItemMediaCanar.Imagen(it) }
     }
 
     // PhotoPicker — videos
     val launcherVideo = rememberLauncherForActivityResult(
         ActivityResultContracts.PickVisualMedia()
     ) { uri ->
-        uri?.let { galeriaItems = galeriaItems + ItemMedia.Video(it) }
+        uri?.let { galeriaItems = galeriaItems + ItemMediaCanar.Video(it) }
     }
 
     // Si se está mostrando la cámara, ocupa toda la pantalla
     if (mostrarCamara) {
-        PantallaCamara(
+        PantallaCamaraCanar(
             onFotoTomada = { uri ->
-                galeriaItems    = galeriaItems + ItemMedia.Imagen(uri)
-                mediaSeleccionado = ItemMedia.Imagen(uri)
+                galeriaItems    = galeriaItems + ItemMediaCanar.Imagen(uri)
+                mediaSeleccionado = ItemMediaCanar.Imagen(uri)
                 mostrarCamara   = false
             },
             onCerrar = { mostrarCamara = false }
@@ -189,11 +189,11 @@ fun PantallaMultimedia() {
                         .clip(RoundedCornerShape(16.dp))
                 ) {
                     when (val item = mediaSeleccionado) {
-                        is ItemMedia.Imagen -> VisorImagen(
+                        is ItemMediaCanar.Imagen -> VisorImagenCanar(
                             uri      = item.uri,
                             modifier = Modifier.fillMaxSize()
                         )
-                        is ItemMedia.Video  -> ReproductorVideo(
+                        is ItemMediaCanar.Video  -> ReproductorVideoCanar(
                             uri      = item.uri,
                             modifier = Modifier.fillMaxSize()
                         )
@@ -254,13 +254,13 @@ fun PantallaMultimedia() {
                                 .clickable { mediaSeleccionado = item }
                         ) {
                             when (item) {
-                                is ItemMedia.Imagen -> AsyncImage(
+                                is ItemMediaCanar.Imagen -> AsyncImage(
                                     model              = item.uri,
                                     contentDescription = null,
                                     contentScale       = ContentScale.Crop,
                                     modifier           = Modifier.fillMaxSize()
                                 )
-                                is ItemMedia.Video  -> {
+                                is ItemMediaCanar.Video  -> {
                                     Box(
                                         Modifier
                                             .fillMaxSize()

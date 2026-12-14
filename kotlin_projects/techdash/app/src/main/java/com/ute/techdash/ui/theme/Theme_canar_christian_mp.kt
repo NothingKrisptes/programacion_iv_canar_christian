@@ -12,39 +12,39 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val LightColorScheme = lightColorScheme(
-    primary = TechBlue40,
+    primary = TechBlue40Canar,
     onPrimary = Color.White,
-    primaryContainer = TechBlueContainer40,
+    primaryContainer = TechBlueContainer40Canar,
     onPrimaryContainer = Color(0xFF001A41),
-    secondary = CyanTeal40,
+    secondary = CyanTeal40Canar,
     onSecondary = Color.White,
-    secondaryContainer = CyanTealContainer40,
+    secondaryContainer = CyanTealContainer40Canar,
     onSecondaryContainer = Color(0xFF001F24),
-    error = SlateCoral40,
-    background = SurfaceLight,
-    onBackground = OnSurfaceLight,
-    surface = SurfaceLight,
-    onSurface = OnSurfaceLight
+    error = SlateCoral40Canar,
+    background = SurfaceLightCanar,
+    onBackground = OnSurfaceLightCanar,
+    surface = SurfaceLightCanar,
+    onSurface = OnSurfaceLightCanar
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = TechBlue80,
+    primary = TechBlue80Canar,
     onPrimary = Color(0xFF002E69),
-    primaryContainer = TechBlueContainer80,
-    onPrimaryContainer = TechBlueContainer40,
-    secondary = CyanTeal80,
+    primaryContainer = TechBlueContainer80Canar,
+    onPrimaryContainer = TechBlueContainer40Canar,
+    secondary = CyanTeal80Canar,
     onSecondary = Color(0xFF00363D),
-    secondaryContainer = CyanTealContainer80,
-    onSecondaryContainer = CyanTealContainer40,
-    error = SlateCoral80,
-    background = SurfaceDark,
-    onBackground = OnSurfaceDark,
-    surface = SurfaceDark,
-    onSurface = OnSurfaceDark
+    secondaryContainer = CyanTealContainer80Canar,
+    onSecondaryContainer = CyanTealContainer40Canar,
+    error = SlateCoral80Canar,
+    background = SurfaceDarkCanar,
+    onBackground = OnSurfaceDarkCanar,
+    surface = SurfaceDarkCanar,
+    onSurface = OnSurfaceDarkCanar
 )
 
 @Composable
-fun TechDashTheme(
+fun TechDashThemeCanar(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit
@@ -60,7 +60,7 @@ fun TechDashTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        typography = TypographyCanar,
         content = content
     )
 }

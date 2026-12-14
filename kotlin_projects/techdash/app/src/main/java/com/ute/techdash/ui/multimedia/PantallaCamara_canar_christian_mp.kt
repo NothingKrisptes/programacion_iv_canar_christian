@@ -50,7 +50,7 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 
 @Composable
-fun PantallaCamara(
+fun PantallaCamaraCanar(
     onFotoTomada: (Uri) -> Unit,
     onCerrar:     () -> Unit
 ) {

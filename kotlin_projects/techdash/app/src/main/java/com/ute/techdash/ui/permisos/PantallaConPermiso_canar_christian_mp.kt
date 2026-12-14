@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 
 @Composable
-fun PantallaConPermiso() {
+fun PantallaConPermisoCanar() {
     val context = LocalContext.current
 
     // Estado del permiso

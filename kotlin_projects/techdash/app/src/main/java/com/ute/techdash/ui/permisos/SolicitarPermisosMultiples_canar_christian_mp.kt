@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 
 @Composable
-fun SolicitarPermisosMultiples() {
+fun SolicitarPermisosMultiplesCanar() {
     val context = LocalContext.current
 
     val permisos = arrayOf(

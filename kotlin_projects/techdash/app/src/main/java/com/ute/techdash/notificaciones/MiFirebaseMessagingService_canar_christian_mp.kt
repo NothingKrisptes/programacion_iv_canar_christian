@@ -3,9 +3,9 @@ import android.app.ActivityManager
 import android.content.Intent
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
-import com.ute.techdash.MainActivity
+import com.ute.techdash.MainActivityCanar
 
-class MiFirebaseMessagingService : FirebaseMessagingService() {
+class MiFirebaseMessagingServiceCanar : FirebaseMessagingService() {
 
     // Se llama cuando llega un mensaje PUSH (ej: "Nueva mascota disponible",
     // "Tu solicitud de adopción fue aprobada")
@@ -42,11 +42,11 @@ class MiFirebaseMessagingService : FirebaseMessagingService() {
         pantalla:  String?
     ) {
         // Construir intent de destino para deep link
-        val intent = Intent(this, MainActivity::class.java).apply {
+        val intent = Intent(this, MainActivityCanar::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             pantalla?.let { putExtra("destino", it) }
         }
-        NotificacionesHelper.conAccion(
+        NotificacionesHelperCanar.conAccion(
             context      = this,
             id           = System.currentTimeMillis().toInt(),
             titulo       = titulo,

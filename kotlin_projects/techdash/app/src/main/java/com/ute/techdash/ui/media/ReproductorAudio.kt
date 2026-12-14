@@ -70,7 +70,7 @@ data class PistaAudio(
 fun ReproductorAudio(
     playlist: List<PistaAudio>,
     modifier: Modifier = Modifier,
-    seekToMediaItem: ExoPlayer.(Int) -> Unit
+    seekToMediaItem: ExoPlayer.(Int) -> Unit = { seekToDefaultPosition(it) }
 ) {
     val context = LocalContext.current
 

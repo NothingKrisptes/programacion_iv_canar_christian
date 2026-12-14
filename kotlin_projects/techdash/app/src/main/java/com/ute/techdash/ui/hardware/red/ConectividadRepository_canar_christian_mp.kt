@@ -9,26 +9,26 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 
-enum class EstadoRed { CONECTADO_WIFI, CONECTADO_DATOS, SIN_CONEXION }
+enum class EstadoRedCanar { CONECTADO_WIFI, CONECTADO_DATOS, SIN_CONEXION }
 
-class ConectividadRepository(context: Context) {
+class ConectividadRepositoryCanar(context: Context) {
 
     private val conectividadManager =
         context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 
     // Estado actual (instantáneo)
-    fun estadoActual(): EstadoRed {
-        val red     = conectividadManager.activeNetwork ?: return EstadoRed.SIN_CONEXION
-        val caps    = conectividadManager.getNetworkCapabilities(red) ?: return EstadoRed.SIN_CONEXION
+    fun estadoActual(): EstadoRedCanar {
+        val red     = conectividadManager.activeNetwork ?: return EstadoRedCanar.SIN_CONEXION
+        val caps    = conectividadManager.getNetworkCapabilities(red) ?: return EstadoRedCanar.SIN_CONEXION
         return when {
-            caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)     -> EstadoRed.CONECTADO_WIFI
-            caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> EstadoRed.CONECTADO_DATOS
-            else -> EstadoRed.SIN_CONEXION
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)     -> EstadoRedCanar.CONECTADO_WIFI
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> EstadoRedCanar.CONECTADO_DATOS
+            else -> EstadoRedCanar.SIN_CONEXION
         }
     }
 
     // Flow reactivo — emite cuando cambia la conectividad
-    fun conectividadFlow(): Flow<EstadoRed> = callbackFlow {
+    fun conectividadFlow(): Flow<EstadoRedCanar> = callbackFlow {
         // Enviar estado inicial
         trySend(estadoActual())
 
@@ -37,16 +37,16 @@ class ConectividadRepository(context: Context) {
                 val caps = conectividadManager.getNetworkCapabilities(network)
                 val estado = when {
                     caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)     == true
-                        -> EstadoRed.CONECTADO_WIFI
+                        -> EstadoRedCanar.CONECTADO_WIFI
                     caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true
-                        -> EstadoRed.CONECTADO_DATOS
-                    else -> EstadoRed.CONECTADO_DATOS
+                        -> EstadoRedCanar.CONECTADO_DATOS
+                    else -> EstadoRedCanar.CONECTADO_DATOS
                 }
                 trySend(estado)
             }
 
             override fun onLost(network: Network) {
-                trySend(EstadoRed.SIN_CONEXION)
+                trySend(EstadoRedCanar.SIN_CONEXION)
             }
 
             override fun onCapabilitiesChanged(
@@ -55,10 +55,10 @@ class ConectividadRepository(context: Context) {
             ) {
                 val estado = when {
                     networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)     ->
-                        EstadoRed.CONECTADO_WIFI
+                        EstadoRedCanar.CONECTADO_WIFI
                     networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ->
-                        EstadoRed.CONECTADO_DATOS
-                    else -> EstadoRed.SIN_CONEXION
+                        EstadoRedCanar.CONECTADO_DATOS
+                    else -> EstadoRedCanar.SIN_CONEXION
                 }
                 trySend(estado)
             }
