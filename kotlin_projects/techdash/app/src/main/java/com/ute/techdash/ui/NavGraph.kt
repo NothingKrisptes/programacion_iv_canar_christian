@@ -7,6 +7,7 @@ import com.ute.techdash.ui.ajustes.PantallaAjustes
 import com.ute.techdash.ui.hardware.DashboardHardware
 import com.ute.techdash.ui.hardware.gps.PantallaGPS
 import com.ute.techdash.ui.hardware.sensores.PantallaSensores
+import com.ute.techdash.ui.tareas.PantallaTareas
 
 @Composable
 fun TechDashNavGraph() {
@@ -16,6 +17,7 @@ fun TechDashNavGraph() {
         composable("gps")       { PantallaGPS() }
         composable("sensores")  { PantallaSensores() }
         composable("hardware")  { DashboardHardware() }
-        composable("ajustes")   { PantallaAjustes() }    // ← nuevo (p19)
+        composable("ajustes")   { PantallaAjustes() }
+        composable("tareas")    { PantallaTareas() }    // ← nuevo (p19)
     }
 }
