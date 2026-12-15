@@ -1,4 +1,4 @@
-package com.canar.shopapp
+package com.canar.canar.shopapp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.canar.shopapp.BuildConfig
 import com.canar.shopapp.theme.Accent
 import com.canar.shopapp.theme.Background
 import com.canar.shopapp.theme.Border
@@ -54,7 +55,7 @@ fun VerificationScreen() {
             verticalArrangement = Arrangement.Center,
         ) {
             Text(
-                text = "ShopApp",
+                text = "canar.shopapp",
                 fontSize = 40.sp,
                 fontWeight = FontWeight.Bold,
                 color = Accent,

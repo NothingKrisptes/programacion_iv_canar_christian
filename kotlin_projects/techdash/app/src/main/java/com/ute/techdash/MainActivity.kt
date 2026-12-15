@@ -52,7 +52,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TechDashTheme {
-                // TechDashNavGraph() // <-- Tu navegación anterior queda guardada aquí
+                // TechDashNavGraph() //
                 TechDashApp()
             }
         }
