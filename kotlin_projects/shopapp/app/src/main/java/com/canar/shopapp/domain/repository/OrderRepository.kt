@@ -1,5 +1,5 @@
 // domain/repository/OrderRepository.kt
-package com.canar.shopapp.data.repository
+package com.canar.shopapp.domain.repository
 import com.canar.shopapp.domain.model.Order
 import com.canar.shopapp.domain.model.OrderStatus
 
