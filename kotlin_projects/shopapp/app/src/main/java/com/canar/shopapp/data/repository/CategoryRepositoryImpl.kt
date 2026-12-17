@@ -1,10 +1,11 @@
 // data/repository/CategoryRepositoryImpl.kt
-package com.canar.shopapp.domain.repository
+package com.canar.shopapp.data.repository
 import com.canar.shopapp.data.remote.api.CategoryApi
 import com.canar.shopapp.data.remote.dto.toDomain
 import com.canar.shopapp.data.remote.dto.toRequest
 import com.canar.shopapp.domain.model.Category
 import com.canar.shopapp.domain.model.CategoryPayload
+import com.canar.shopapp.domain.repository.CategoryRepository
 import javax.inject.Inject
 import javax.inject.Singleton
 import com.canar.shopapp.data.remote.parseApiError
