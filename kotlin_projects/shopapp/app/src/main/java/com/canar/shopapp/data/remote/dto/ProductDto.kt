@@ -1,5 +1,6 @@
 // data/remote/dto/ProductDto.kt
 package com.canar.shopapp.data.remote.dto
+
 import com.google.gson.annotations.SerializedName
 import com.canar.shopapp.data.remote.resolveMediaUrl
 import com.canar.shopapp.domain.model.Product

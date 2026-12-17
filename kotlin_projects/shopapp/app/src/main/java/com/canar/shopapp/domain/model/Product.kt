@@ -1,6 +1,6 @@
-package com.canar.shopapp.domain.modeldata
+package com.canar.shopapp.domain.model
 
-class Product(
+data class Product(
     val id: Int,
     val name: String,
     val description: String,
