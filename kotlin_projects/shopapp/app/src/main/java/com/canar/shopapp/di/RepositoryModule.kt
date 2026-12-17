@@ -1,10 +1,7 @@
 // di/RepositoryModule.kt
 package com.canar.shopapp.di
-
-import com.canar.shopapp.data.repository.AuthRepositoryImpl
-import com.canar.shopapp.data.repository.CategoryRepositoryImpl
-import com.canar.shopapp.domain.repository.AuthRepository
-import com.canar.shopapp.domain.repository.CategoryRepository
+import com.canar.shopapp.data.repository.*
+import com.canar.shopapp.domain.repository.*
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -20,4 +17,7 @@ abstract class RepositoryModule {
 
     @Binds @Singleton
     abstract fun bindCategoryRepository(impl: CategoryRepositoryImpl): CategoryRepository
+
+    @Binds @Singleton
+    abstract fun bindProductRepository(impl: ProductRepositoryImpl): ProductRepository
 }
